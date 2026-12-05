@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnlineCard · La carte, les réservations, la commande et la fidélité, réunies</title>
+<meta name="description" content="OnlineCard : projet de fin d'études Epitech (MSc 2028). Une carte digitale, des réservations, la commande et la fidélité, réunies pour les restaurants et bars indépendants.">
+<link rel="icon" href="site-assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Poppins;src:url(site-assets/fonts/Poppins-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(site-assets/fonts/Poppins-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(site-assets/fonts/Poppins-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(site-assets/fonts/Poppins-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--b:#066CFB;--n:#061E4F;--a:#FFB000;--l:#EEF4FF;--g:#5B6B8C;--line:#DCE6F5;--r:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--n);line-height:1.6;background:#fff}
+a{color:var(--b)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:10}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--n)}
+.brand img{width:32px;height:32px}.bt b{color:var(--b);font-weight:700}
+picture{display:block}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:var(--n)}nav a:hover{color:var(--b)}
+.hero{padding:64px 0 40px;background:radial-gradient(circle at 85% 10%,#EAF2FF 0,#fff 45%)}
+.hero .hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero .logo{width:260px;margin-bottom:24px}
+.kicker{font-weight:600;color:var(--b);font-size:15px;letter-spacing:.04em}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:10px 0 18px}
+h1 em{font-style:normal;color:var(--b)}
+.lead{font-size:19px;color:#22355F;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--b);color:#fff}.btn.s{background:var(--l);color:var(--b)}
+.hero-phone{justify-self:center;width:min(320px,80%);filter:drop-shadow(0 24px 40px rgba(6,30,79,.18))}
+.banner{width:100%;height:auto;margin:36px auto 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+section{padding:72px 0}
+section.alt{background:#F7FAFF}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sh b{width:38px;height:38px;border-radius:10px;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0}
+.intro{color:#22355F;max-width:780px;font-size:17px;margin:12px 0 28px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.kf{background:linear-gradient(160deg,#F5F9FF,#EAF2FF);border-radius:var(--r);padding:22px}
+.kf .num{font-size:34px;font-weight:700;color:var(--b);line-height:1.1}
+.kf p{margin:8px 0 10px;font-size:15px}
+.kf .src{font-size:12.5px;color:var(--g)}
+.kf .src a{color:var(--g)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;font-size:15px;color:#22355F}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.tools span{background:#fff;border:1px solid #C8DAF8;border-radius:30px;padding:6px 16px;font-weight:500;font-size:15px}
+.counter{margin-top:22px;padding:16px 20px;border-left:5px solid var(--a);background:#FFFBF0;border-radius:10px;font-size:15px}
+.feat .n{width:36px;height:36px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+.screens{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:30px}
+.screens figure{margin:0}.screens img{border-radius:18px;background:#F5F8FE}
+.screens figcaption{font-size:13.5px;text-align:center;margin-top:8px;color:var(--g)}
+.persona.primary{border:2px solid var(--b);box-shadow:0 6px 0 #D7E6FF}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--b);background:var(--l);border-radius:20px;padding:2px 12px;margin-bottom:10px}
+.primary .tag{background:var(--b);color:#fff}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+th{background:var(--n);color:#fff;text-align:left;padding:12px 16px;font-weight:600}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#F7FAFF}
+tr.us td{background:#E6F0FF;font-weight:600;color:var(--b)}
+.video{border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9}
+.video video{width:100%;height:100%}
+.role{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--n);transition:transform .15s,box-shadow .15s}
+.role:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,108,251,.12)}
+.role .st{font-size:13px;color:var(--g);margin-top:6px}
+.role.f{background:var(--n);color:#fff;border-color:var(--n)}.role.f .st{color:#A9C8FF}
+.role .go{font-size:13.5px;font-weight:600;color:var(--b);margin-top:14px}.role.f .go{color:#FFD166}
+.contact{background:var(--n);color:#fff;border-radius:28px;padding:40px}
+.contact h2{color:#fff}.contact > p{color:#C9D7F2;max-width:720px;margin:12px 0 28px}
+.founders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end;padding-top:36px}
+.founder{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);border-radius:14px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
+.founder:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,.2);border-color:rgba(255,255,255,.55)}
+.founder.elev{transform:translateY(-32px);background:rgba(255,255,255,.12);border-color:rgba(255,209,102,.45);box-shadow:0 16px 32px rgba(0,0,0,.28)}
+.founder.elev:hover{transform:translateY(-42px);background:rgba(255,255,255,.16);border-color:rgba(255,209,102,.75);box-shadow:0 22px 40px rgba(0,0,0,.35)}
+.founder img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,209,102,.55);background:rgba(255,255,255,.1)}
+.founder h3{margin:4px 0 0;font-size:18px;color:#fff;font-weight:600}
+.founder .ftag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#FFD166;font-weight:600;margin:0}
+.founder a.mail{color:#C9D7F2;text-decoration:none;font-size:13.5px;word-break:break-all}.founder a.mail:hover{color:#FFD166}
+.founder a.gh{font-size:13px;font-weight:600;color:#A9C8FF;text-decoration:none}.founder a.gh:hover{color:#FFD166}
+.docs a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--n);font-weight:500}
+.docs a span{color:var(--b);font-size:14px}
+footer{padding:30px 0 40px;color:var(--g);font-size:13.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:13px;color:#3D5A8C;background:#E9EEF6;border:1px solid #CDD8E8;border-radius:20px;padding:2px 12px}
+@media (max-width:960px){
+ nav ul{display:none}
+ .hero .hgrid{grid-template-columns:1fr}
+ .hero-phone{width:min(260px,70%)}
+ .g4,.g5{grid-template-columns:repeat(2,1fr)}
+ .g3{grid-template-columns:1fr}
+ .screens{grid-template-columns:repeat(3,1fr)}
+ .founders{grid-template-columns:1fr;align-items:stretch}
+ .founder.elev,.founder.elev:hover,.founder:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .founder,.founder.elev,.founder:hover,.founder.elev:hover{transition:none;transform:none}
+}
+@media (max-width:560px){
+ .wrap{padding:0 18px}
+ section{padding:52px 0}
+ .g4,.g5,.g2{grid-template-columns:1fr}
+ .screens{grid-template-columns:repeat(2,1fr)}
+ .hero .logo{width:200px}
+ .contact{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role{transition:none}}
+/* Ajouts v2 : prise en main, personas par poste, pourquoi nous */
+.pitch{margin:30px 0 0;padding:26px 30px;border-radius:var(--r);background:linear-gradient(135deg,var(--n),#0B3A8F);color:#fff}
+.pitch .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FFD166;margin:0 0 8px}
+.pitch blockquote{margin:0;font-size:clamp(19px,2.3vw,26px);font-weight:600;line-height:1.35}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;counter-reset:st}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.step::before{counter-increment:st;content:counter(st);display:flex;width:30px;height:30px;border-radius:50%;background:var(--a);color:var(--n);font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;font-size:14.5px;color:#22355F}
+.step .arrow{display:none}
+.pgroup{margin:26px 0 12px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.persona .poste{font-size:13px;color:var(--g);margin:-2px 0 8px}
+.persona ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:#22355F}
+.persona li{margin:3px 0}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.why .card .ic{font-size:28px;line-height:1;margin-bottom:10px}
+.note{font-size:13px;color:var(--g);margin-top:14px}
+@media (max-width:960px){.steps,.why{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps,.why{grid-template-columns:1fr}.pitch{padding:22px 20px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="#top"><img src="site-assets/favicon.svg" alt=""><span class="bt">Online<b>Card</b></span></a>
+ <nav aria-label="Navigation principale"><ul>
+  <li><a href="#probleme">Problème</a></li><li><a href="#solution">Solution</a></li><li><a href="#simple">Prise en main</a></li><li><a href="#personas">Personas</a></li>
+  <li><a href="#concurrence">Concurrence</a></li><li><a href="#pourquoi-nous">Pourquoi nous</a></li><li><a href="#teaser">Teaser</a></li><li><a href="#equipe">Équipe</a></li><li><a href="#contact">Contact</a></li>
+ </ul></nav>
+</div></header>
+
+<main id="main">
+<div class="hero" id="top"><div class="wrap hgrid">
+ <div>
+  <img class="logo" src="site-assets/logo-animated.svg" alt="Logo OnlineCard">
+  <div class="kicker">Projet de fin d'études Epitech · MSc 2028 · Phase 1 Idéation</div>
+  <h1>La carte, les réservations, la commande et la fidélité. <em>Réunies.</em></h1>
+  <p class="lead">Pour les restaurants et bars indépendants à petite équipe. Un abonnement mensuel pour l'établissement, gratuit pour ses clients.</p>
+  <div class="cta"><a class="btn p" href="#teaser">Voir le teaser</a><a class="btn s" href="#equipe">On recrute</a></div>
+ </div>
+ <img class="hero-phone" src="site-assets/screen-carte.webp" alt="Maquette : la carte d'un restaurant affichée sur un téléphone, avec le plat du jour et les allergènes">
+</div>
+<div class="wrap"><picture><source srcset="site-assets/banner.webp" type="image/webp"><img class="banner" src="site-assets/banner.png" alt="Bannière OnlineCard : carte, réservation, commande, fidélité" width="1920" height="300"></picture></div>
+</div>
+
+<section id="probleme"><div class="wrap">
+ <div class="sh"><b>1</b><h2>Le problème</h2></div>
+ <p class="intro">Dans un restaurant ou un bar indépendant à petite équipe, le gérant fait tourner seul quatre « outils » qui ne se parlent pas. Il perd des couverts et du temps de service, tient difficilement ses allergènes à jour et ne sait pas faire revenir ses habitués. <span class="pill">Terrain : H2/H3 confirmées · H1/H4 nuancées</span></p>
+ <div class="tools"><span>Carte papier et ardoise</span><span>Téléphone et cahier de réservation</span><span>Commande à l'oral</span><span>Fidélité en carton</span></div>
+ <div class="grid g4">
+  <div class="kf"><div class="num">~4 %</div><p>des réservations ne sont pas honorées, soit ≈ 12 000 €/an pour un restaurant à 300 000 € de CA.</p><div class="src">Chiffres TheFork, <a href="https://entrepreneurs.lesechos.fr/gestion-entreprise/numerique/no-show-resister-au-fleau-des-reservations-et-rendez-vous-non-honores-2133559">Les Echos Entrepreneurs, 2024</a></div></div>
+  <div class="kf"><div class="num">1,11 %</div><p>de no-shows avec empreinte bancaire, contre 4,36 % sans.</p><div class="src"><a href="https://www.resto-today.com/www.resto-today.com/w/pdf/cp-zenchef-x-empreinte-bancaire.pdf?VersionId=1790086110.696162">Communiqué Zenchef, 2026</a></div></div>
+  <div class="kf"><div class="num">42,2 %</div><p>des recrutements de serveurs jugés difficiles en 2026.</p><div class="src"><a href="https://statistiques.francetravail.org/bmo/">France Travail, BMO 2026</a></div></div>
+  <div class="kf"><div class="num">~2 %</div><p>de marge nette moyenne d'un restaurant.</p><div class="src"><a href="https://www.rolandberger.com/fr/Media/A-l-heure-o%C3%B9-90-des-amateurs-de-restaurants-d%C3%A9butent-leurs-recherches-sur.html">Roland Berger, 2022</a></div></div>
+ </div>
+ <p class="counter"><strong>Contre-signal :</strong> 85 % des clients de restaurants traditionnels préfèrent une carte papier (<a href="https://aucoeurduchr.fr/article/national/etude-lightspeed-francais-restaurant/">étude Lightspeed, 2024</a>), et la loi impose de l'afficher. Le QR doit compléter le papier, pas le remplacer.</p>
+</div></section>
+
+<section id="solution" class="alt"><div class="wrap">
+ <div class="sh"><b>2</b><h2>La solution visée</h2></div>
+ <p class="intro">Une carte tenue à jour une seule fois, dont tout le reste découle. Pas de commission par couvert, et pas de tout-QR imposé.</p>
+ <div class="grid g5">
+  <div class="card feat"><div class="n">1</div><h3>Publier sa carte</h3><p>QR et lien, allergènes, traductions. Toujours imprimable.</p></div>
+  <div class="card feat"><div class="n">2</div><h3>Réservations</h3><p>24 h/24, avec confirmation et rappel automatique.</p></div>
+  <div class="card feat"><div class="n">3</div><h3>Commande et paiement</h3><p>À table, à emporter ou en click &amp; collect.</p></div>
+  <div class="card feat"><div class="n">4</div><h3>Fidélité</h3><p>Carte à tampons numérique, sans application à installer.</p></div>
+  <div class="card feat"><div class="n">5</div><h3>Pilotage</h3><p>No-shows, ventes, clients qui reviennent.</p></div>
+ </div>
+ <div class="screens">
+  <figure><img src="site-assets/screen-carte.webp" alt="Maquette : carte du restaurant"><figcaption>Carte et allergènes</figcaption></figure>
+  <figure><img src="site-assets/screen-commande.webp" alt="Maquette : commande envoyée et payée"><figcaption>Commande et paiement</figcaption></figure>
+  <figure><img src="site-assets/screen-reservation.webp" alt="Maquette : réservation et rappel"><figcaption>Réservation et rappel</figcaption></figure>
+  <figure><img src="site-assets/screen-fidelite.webp" alt="Maquette : récompense de fidélité débloquée"><figcaption>Fidélité</figcaption></figure>
+  <figure><img src="site-assets/screen-dashboard.webp" alt="Maquette : tableau de bord du gérant"><figcaption>Tableau de bord</figcaption></figure>
+ </div>
+ <p style="font-size:13.5px;color:var(--g);margin-top:14px">Maquettes avec données d'illustration. Aucun prototype n'est développé en Phase 1.</p>
+</div></section>
+
+<section id="simple"><div class="wrap">
+ <div class="sh"><b>3</b><h2>Pourquoi c'est simple</h2></div>
+ <p class="intro">Beaucoup de gérants n'ont pas le temps, ou pas envie, de se lancer dans un nouvel outil. OnlineCard part de ce qu'ils ont déjà : leur carte actuelle.</p>
+ <div class="pitch">
+  <p class="lbl">La phrase de prise en main</p>
+  <blockquote>« Photographiez votre carte actuelle : OnlineCard la recrée automatiquement, avec vos plats, vos prix et vos allergènes. Votre carte en ligne est prête en quelques minutes, sans rien ressaisir. »</blockquote>
+ </div>
+ <div class="steps">
+  <div class="step"><h3>Photographier</h3><p>Le gérant prend en photo sa carte papier, son ardoise ou son PDF.</p></div>
+  <div class="step"><h3>Vérifier</h3><p>OnlineCard propose catégories, plats, prix et allergènes. Le restaurateur relit et valide.</p></div>
+  <div class="step"><h3>Publier</h3><p>QR code, lien en ligne et version imprimable, générés à partir de la même carte.</p></div>
+  <div class="step"><h3>Compléter</h3><p>Réservations, commande et fidélité s'activent ensuite, sur cette même carte.</p></div>
+ </div>
+ <p class="note">Fonction visée, à tester en Phase 2. Les allergènes proposés automatiquement sont toujours validés par le restaurateur.</p>
+</div></section>
+
+<section id="personas" class="alt"><div class="wrap">
+ <div class="sh"><b>4</b><h2>Pour qui ?</h2></div>
+ <p class="intro">Des archétypes pour cadrer les entretiens terrain, pas des personnes réelles. Plus de 117 000 points de vente indépendants en France (<a href="https://www.lhotellerie-restauration.fr/actualite/les-independants-representent-68-du-chiffre-d-affaires-de-la-restauration-commerciale-francaise">Food Service Vision, 2024</a>) ; 82 % des entreprises HCR ont moins de 10 salariés (<a href="https://observatoire.akto.fr/content/uploads/sites/3/2026/03/Hotels-Cafes-Restaurants-Panorama-Statistique-Exercice-2024-Synthese.pdf">AKTO / DARES</a>).</p>
+ <div class="grid g3">
+  <div class="card persona primary"><span class="tag">Cible n° 1</span><h3>Gérant·e de restaurant indépendant</h3><p>20 à 60 couverts, au plus 3 personnes en salle. Coupé par les appels pendant la mise en place, carte réimprimée à chaque changement, aucune donnée sur ses habitués.</p></div>
+  <div class="card persona"><span class="tag">Persona B</span><h3>Gérant·e de bar ou café-brasserie</h3><p>Rush aux heures de pointe, commandes à l'oral, petite carte qui change souvent, touristes sans carte traduite.</p></div>
+  <div class="card persona"><span class="tag">Utilisateur gratuit</span><h3>Client·e du restaurant</h3><p>Cherche en ligne, veut connaître les allergènes avant de venir, réserver tard le soir, être reconnu quand il revient.</p></div>
+ </div>
+ <p class="pgroup">Les postes dans l'établissement</p>
+ <div class="grid g2">
+  <div class="card persona"><span class="tag">Persona D · Utilisateur quotidien</span><h3>Serveur·se en salle</h3><p class="poste">Prend les commandes, répond aux questions, gère les réservations du jour</p>
+   <ul><li>Allers-retours en cuisine pour vérifier les allergènes</li><li>Modifications de commande oubliées</li><li>Pas de pouvoir d'achat, mais son adoption conditionne l'usage</li></ul></div>
+  <div class="card persona"><span class="tag">Persona E · Contenu de la carte</span><h3>Chef·fe de cuisine</h3><p class="poste">Responsable des plats, des ruptures et des fiches allergènes</p>
+   <ul><li>Ruptures à signaler en salle</li><li>Classeur allergènes tenu à la main</li><li>Influence le choix du gérant</li></ul></div>
+ </div>
+ <p class="note">Personas Détail : <a data-doc="docs/ideation/personas.md" href="ideation/personas.md">personas.md</a>.</p>
+</div></section>
+
+<section id="concurrence"><div class="wrap">
+ <div class="sh"><b>5</b><h2>La concurrence</h2></div>
+ <p class="intro">Un marché fragmenté, un outil par besoin, de 29 à 249 € par mois chacun, ou une commission. Tarifs publics relevés en octobre 2026, HT.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Alternative</th><th>Ce qu'elle couvre</th><th>Prix public</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://scanqur.com/fr/pricing">ScanQur</a></td><td>Carte QR ; réservations et fidélité en Pro</td><td>Gratuit · Pro 9,90 €/mois</td></tr>
+   <tr><td><a href="https://sundayapp.com/fr/tarifs/">Sunday</a></td><td>Paiement et commande par QR</td><td>29 à 199 €/mois</td></tr>
+   <tr><td><a href="https://www.obypay.com/tarifs">Obypay</a></td><td>Carte, commande, paiement, fidélité (sans réservation)</td><td>79 à 199 €/mois + installation</td></tr>
+   <tr><td><a href="https://www.zenchef.com/fr/formules">Zenchef</a></td><td>Réservation sans commission</td><td>129 à 249 €/mois</td></tr>
+   <tr><td><a href="https://www.theforkmanager.com/fr/logiciel-restauration-prix">TheFork Manager</a></td><td>Réservation et visibilité</td><td>Commission par client apporté</td></tr>
+   <tr><td><a href="https://www.stampme.com/pricing">Stamp Me</a></td><td>Fidélité seule</td><td>29 à 169 €/mois</td></tr>
+   <tr><td><a href="https://merchants.ubereats.com/fr/fr/pricing/">Uber Eats</a></td><td>Livraison et vente à emporter</td><td>30 % de frais de service (livraison par coursier Uber) · 15 % en retrait</td></tr>
+   <tr class="us"><td>OnlineCard (visé)</td><td>Carte QR et papier, réservations avec rappels, commande et paiement, fidélité</td><td>Abonnement, prix en cours de test</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section id="pourquoi-nous" class="alt"><div class="wrap">
+ <div class="sh"><b>6</b><h2>Pourquoi nous ?</h2></div>
+ <div class="pitch">
+  <p class="lbl">En une phrase</p>
+  <blockquote>OnlineCard réunit la carte, les réservations, la commande et la fidélité dans un seul abonnement fixe, sans commission par couvert, et se met en place à partir d'une simple photo de la carte actuelle du restaurant.</blockquote>
+ </div>
+ <div class="why">
+  <div class="card"><div class="ic">💸</div><h3>Pas de commission par commande</h3><p>Uber Eats affiche 30 % de frais de service quand la livraison est faite par un coursier Uber, et 15 % en retrait (<a href="https://merchants.ubereats.com/fr/fr/pricing/">Uber Eats Marchands</a>). Face à une marge nette d'environ 2 %, c'est lourd.</p></div>
+  <div class="card"><div class="ic">🧩</div><h3>Un seul abonnement</h3><p>Au lieu de plusieurs outils séparés, de 29 à 249 € par mois chacun, pour la réservation, la commande ou la fidélité.</p></div>
+  <div class="card"><div class="ic">📸</div><h3>Une prise en main sans ressaisie</h3><p>Une photo de la carte actuelle suffit pour créer la carte en ligne. Le papier reste possible grâce à la version imprimable.</p></div>
+ </div>
+ <p class="note">La page tarifs d'Uber Eats porte une note « formules uniquement disponibles au Japon » : ces taux sont un repère, le taux réel d'un restaurant est celui de son contrat. Détail et sources : <a data-doc="docs/ideation/pourquoi-nous.md" href="ideation/pourquoi-nous.md">pourquoi-nous.md</a>.</p>
+</div></section>
+
+<section id="teaser"><div class="wrap">
+ <div class="sh"><b>7</b><h2>Le teaser</h2></div>
+ <p class="intro">Deux minutes pour comprendre le problème et la solution visée.</p>
+ <div class="video"><video controls preload="metadata" poster="site-assets/teaser-poster.jpg" playsinline>
+  <source src="site-assets/teaser-720p.mp4" type="video/mp4">
+  Votre navigateur ne lit pas la vidéo : <a href="site-assets/teaser-720p.mp4">télécharger le teaser</a>.
+ </video></div>
+</div></section>
+
+<section id="equipe" class="alt"><div class="wrap">
+ <div class="sh"><b>8</b><h2>L'équipe et les rôles recherchés</h2></div>
+ <p class="intro">Chaque fiche découle d'un besoin identifié dans l'étude de faisabilité, et sépare le socle obligatoire des compétences qui s'acquièrent sur le projet.</p>
+ <div class="grid g4" id="roles">
+  <a class="card role f" data-jd="01-product-owner.md" href="recruitment/job-descriptions/01-product-owner.md"><div><h3>Product Owner</h3><div class="st">fondateur</div></div><div class="go">Lire la fiche →</div></a>
+  <a class="card role f" data-jd="05-developpeur-backend-api.md" href="recruitment/job-descriptions/05-developpeur-backend-api.md"><div><h3>Backend, API et intégrations</h3><div class="st">fondateur ou recrue</div></div><div class="go">Lire la fiche →</div></a>
+  <a class="card role" data-jd="02-ux-ui-designer.md" href="recruitment/job-descriptions/02-ux-ui-designer.md"><div><h3>Designer UX/UI</h3><div class="st">On recrute</div></div><div class="go">Lire la fiche →</div></a>
+  <a class="card role" data-jd="03-developpeur-frontend-web.md" href="recruitment/job-descriptions/03-developpeur-frontend-web.md"><div><h3>Frontend web</h3><div class="st">On recrute</div></div><div class="go">Lire la fiche →</div></a>
+  <a class="card role" data-jd="04-developpeur-mobile.md" href="recruitment/job-descriptions/04-developpeur-mobile.md"><div><h3>Mobile et hors ligne</h3><div class="st">On recrute</div></div><div class="go">Lire la fiche →</div></a>
+  <a class="card role" data-jd="06-devops-cloud-securite.md" href="recruitment/job-descriptions/06-devops-cloud-securite.md"><div><h3>DevOps, cloud et sécurité</h3><div class="st">On recrute</div></div><div class="go">Lire la fiche →</div></a>
+  <a class="card role" data-jd="07-qa-test.md" href="recruitment/job-descriptions/07-qa-test.md"><div><h3>QA et test</h3><div class="st">On recrute</div></div><div class="go">Lire la fiche →</div></a>
+  <a class="card role" data-jd="08-data-bi.md" href="recruitment/job-descriptions/08-data-bi.md"><div><h3>Data et BI</h3><div class="st">Optionnel, plus tard</div></div><div class="go">Lire la fiche →</div></a>
+ </div>
+ <div class="grid g3 docs" style="margin-top:28px" id="docs">
+  <div class="card"><a data-doc="docs/ideation/framing.md" href="ideation/framing.md">Framing Dossier <span>.md</span></a></div>
+  <div class="card"><a data-doc="docs/ideation/feasibility.md" href="ideation/feasibility.md">Étude de faisabilité <span>.md</span></a></div>
+  <div class="card"><a href="ideation/pdf/feasibility.pdf">Étude de faisabilité <span>PDF</span></a></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="contact">
+  <h2>Les fondateurs</h2>
+  <p>Gérant·e de restaurant ou de bar, prêt·e à nous accorder 20 minutes ? <br>Étudiant·e intéressé·e par l'un des rôles ? <br>Écrivez-nous.</p>
+  <div class="founders">
+   <article class="founder">
+    <img src="site-assets/team/loic_round.png" alt="Photo de profil de Loïc Noro" width="96" height="96" loading="lazy">
+    <p class="ftag">Fondateur</p>
+    <h3>Loïc Noro</h3>
+    <a class="mail" href="mailto:noro.loic@epitech.eu">noro.loic@epitech.eu</a>
+    <a class="gh" href="https://github.com/LoicEpitech" target="_blank" rel="noopener noreferrer">GitHub →</a>
+   </article>
+   <article class="founder elev">
+    <img src="site-assets/team/hugo_round.png" alt="Photo de profil de Hugo Egry" width="96" height="96" loading="lazy">
+    <p class="ftag">Fondateur · Lead</p>
+    <h3>Hugo Egry</h3>
+    <a class="mail" href="mailto:egry.hugo@epitech.eu">egry.hugo@epitech.eu</a>
+    <a class="gh" href="https://github.com/hugoegry" target="_blank" rel="noopener noreferrer">GitHub →</a>
+   </article>
+   <article class="founder">
+    <img src="site-assets/team/rewann_round.png" alt="Photo de profil de Rewann Tannou" width="96" height="96" loading="lazy">
+    <p class="ftag">Fondateur</p>
+    <h3>Rewann Tannou</h3>
+    <a class="mail" href="mailto:tannou.rewann@epitech.eu">tannou.rewann@epitech.eu</a>
+    <a class="gh" href="https://github.com/RewannTannou" target="_blank" rel="noopener noreferrer">GitHub →</a>
+   </article>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>© 2026 OnlineCard · Projet de fin d'études Epitech, MSc 2028</span>
+ <span>Chiffres sourcés : voir le <a data-doc="docs/ideation/framing.md" href="ideation/framing.md">Framing Dossier</a> et l'<a data-doc="docs/ideation/feasibility.md" href="ideation/feasibility.md">étude de faisabilité</a>.</span>
+</div></footer>
+
+<script>
+(function(){
+  var h=location.hostname, m=h.match(/^([^.]+)\.github\.io$/);
+  if(!m) return;
+  var owner=m[1], seg=location.pathname.split('/').filter(Boolean)[0];
+  var repo=(seg && seg.indexOf('.')<0)?seg:(owner+'.github.io');
+  var base='https://github.com/'+owner+'/'+repo+'/blob/main/';
+  document.querySelectorAll('[data-jd]').forEach(function(a){a.href=base+'docs/recruitment/job-descriptions/'+a.dataset.jd;});
+  document.querySelectorAll('[data-doc]').forEach(function(a){a.href=base+a.dataset.doc;});
+})();
+</script>
+</body>
+</html>
